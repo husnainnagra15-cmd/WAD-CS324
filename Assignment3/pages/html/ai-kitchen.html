@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Match the ingredients you have with simple PantryPal recipes."
+    />
+    <title>Pantry Match | PantryPal</title>
+
+    <link rel="stylesheet" href="../../index.css" />
+    <link rel="stylesheet" href="../css/kitchen.css" />
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../../index.js" defer></script>
+    <script src="../js/kitchen.js" defer></script>
+  </head>
+
+  <body data-root="../../" data-page="kitchen">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Tell us what you have.<br />We will find something to cook.</h1>
+        <p class="lead">
+          Add the ingredients in your kitchen and see which recipes they match.
+          This is a simple matcher that runs in your browser. It is not a real
+          AI service.
+        </p>
+      </section>
+
+      <div class="kitchen-layout">
+        <!-- Left: choose ingredients -->
+        <section class="panel">
+          <h2>Your pantry</h2>
+          <p class="muted">
+            Type an ingredient, or pick one from the quick-add list.
+          </p>
+
+          <form id="ingredient-form" class="input-action">
+            <label class="visually-hidden" for="ingredient-input"
+              >Ingredient name</label
+            >
+            <input
+              id="ingredient-input"
+              type="text"
+              placeholder="Try egg, garlic, rice..."
+              maxlength="32"
+            />
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <p id="ingredient-error" class="error-text" aria-live="polite"></p>
+
+          <h3 class="small-heading">Quick add</h3>
+          <div class="quick-add" id="quick-add">
+            <button type="button" class="chip" data-ingredient="egg">
+              Egg
+            </button>
+            <button type="button" class="chip" data-ingredient="rice">
+              Rice
+            </button>
+            <button type="button" class="chip" data-ingredient="tomato">
+              Tomato
+            </button>
+            <button type="button" class="chip" data-ingredient="onion">
+              Onion
+            </button>
+            <button type="button" class="chip" data-ingredient="pasta">
+              Pasta
+            </button>
+            <button type="button" class="chip" data-ingredient="garlic">
+              Garlic
+            </button>
+            <button type="button" class="chip" data-ingredient="banana">
+              Banana
+            </button>
+            <button type="button" class="chip" data-ingredient="milk">
+              Milk
+            </button>
+            <button type="button" class="chip" data-ingredient="chickpeas">
+              Chickpeas
+            </button>
+            <button type="button" class="chip" data-ingredient="sugar">
+              Sugar
+            </button>
+          </div>
+
+          <h3 class="small-heading">Your ingredients</h3>
+          <div id="selected-ingredients" class="tags" aria-live="polite"></div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="kitchen-time">Maximum cooking time</label>
+            <select id="kitchen-time">
+              <option value="all">Any time</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="40">40 minutes</option>
+            </select>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="match-button" class="btn">
+              Find matching recipes
+            </button>
+            <button type="button" id="clear-ingredients" class="btn btn-soft">
+              Clear
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: results. kitchen.js fills the three boxes and the list. -->
+        <section>
+          <div class="match-head">
+            <h2>Matching recipes</h2>
+            <p class="muted" id="match-count">
+              Choose some ingredients to get started.
+            </p>
+          </div>
+
+          <div class="kpi-row match-metrics">
+            <div class="kpi">
+              <strong id="match-total">0</strong>
+              <span>Matches</span>
+            </div>
+            <div class="kpi">
+              <strong id="match-best">0%</strong>
+              <span>Best match</span>
+            </div>
+            <div class="kpi">
+              <strong id="match-fastest">-</strong>
+              <span>Fastest recipe</span>
+            </div>
+          </div>
+
+          <div
+            id="match-results"
+            class="match-results"
+            aria-live="polite"
+          ></div>
+        </section>
+      </div>
+
+      <section class="section">
+        <div class="callout">
+          <div>
+            <h2>Planning the week?</h2>
+            <p>The meal planner lets you give each day of the week a recipe.</p>
+          </div>
+          <a class="btn" href="../../bonuses/026_Muhammad_Anas_bonus.html"
+            >Open meal planner</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

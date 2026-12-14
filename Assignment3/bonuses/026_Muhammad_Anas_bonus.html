@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly meal planner | PantryPal</title>
+
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="bonus.css" />
+
+    <script src="../pages/js/data.js" defer></script>
+    <script src="../index.js" defer></script>
+    <script src="026_Muhammad_Anas_bonus.js" defer></script>
+  </head>
+
+  <body data-root="../" data-page="plan">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Your week, one meal at a time</h1>
+        <p class="lead">
+          Give each day of the week a recipe. The totals update as you plan, and
+          the plan is still here when you come back.
+        </p>
+      </section>
+
+      <div class="bonus-layout">
+        <!-- Left: choose a day and a recipe -->
+        <section class="panel">
+          <h2>Plan a meal</h2>
+
+          <div class="field">
+            <label for="plan-day">Day</label>
+            <select id="plan-day">
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </div>
+
+          <!-- The options of this menu are added by the script from RECIPES -->
+          <div class="field">
+            <label for="plan-recipe">Recipe</label>
+            <select id="plan-recipe"></select>
+          </div>
+
+          <div class="action-row">
+            <button class="btn" type="button" id="add-plan">
+              Add to planner
+            </button>
+            <button class="btn btn-soft" type="button" id="clear-plan">
+              Clear week
+            </button>
+          </div>
+          <p id="plan-status" class="status" aria-live="polite"></p>
+
+          <div class="divider"></div>
+
+          <h3>This week</h3>
+          <div class="kpi-row">
+            <div class="kpi">
+              <strong id="planned-days">0</strong>
+              <span>Planned days</span>
+            </div>
+            <div class="kpi">
+              <strong id="planned-minutes">0</strong>
+              <span>Total minutes</span>
+            </div>
+            <div class="kpi">
+              <strong id="planned-servings">0</strong>
+              <span>Total servings</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: the seven days -->
+        <section>
+          <h2>Seven-day plan</h2>
+          <div id="weekly-plan" class="weekly-plan" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

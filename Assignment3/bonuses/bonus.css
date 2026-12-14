@@ -1,0 +1,120 @@
+/* bonus.css - styles shared by the two bonus pages (planner and budget) */
+
+/* Form on the left, list on the right */
+.bonus-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 24px;
+  align-items: start;
+  padding: 12px 0 36px;
+}
+
+/* ----- Meal planner ----- */
+
+.weekly-plan {
+  display: grid;
+  gap: 10px;
+}
+
+.day-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.day-card p {
+  margin: 2px 0 0;
+  font-size: 0.91rem;
+}
+
+/* ----- Budget calculator ----- */
+
+.basket {
+  padding: 6px 20px;
+}
+
+/* Heading row and item rows share the same three columns */
+.basket-heading,
+.basket-row {
+  display: grid;
+  grid-template-columns: 1fr 125px 100px;
+  gap: 10px;
+  align-items: center;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-heading {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.basket-row:last-child {
+  border-bottom: 0;
+}
+
+.basket-row strong,
+.basket-row small {
+  display: block;
+}
+
+.basket-row small {
+  font-size: 0.82rem;
+}
+
+.empty-basket {
+  padding: 24px 8px;
+}
+
+@media (max-width: 950px) {
+  .bonus-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .day-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .basket-heading,
+  .basket-row {
+    grid-template-columns: minmax(0, 1fr) 90px 75px;
+    gap: 6px;
+    padding-inline: 0;
+  }
+
+  .basket-row .btn {
+    padding: 5px;
+    font-size: 0.75rem;
+  }
+}
+
+/* When the planner is printed, hide the menus and buttons */
+@media print {
+  .site-header,
+  .site-footer,
+  .action-row,
+  .btn,
+  .form-actions {
+    display: none !important;
+  }
+
+  .bonus-layout {
+    display: block;
+  }
+
+  .day-card {
+    page-break-inside: avoid;
+  }
+
+  body {
+    background: white;
+    color: #111;
+  }
+}

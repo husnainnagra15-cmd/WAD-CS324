@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Search, sort, filter and save recipes in PantryPal."
+    />
+    <title>Recipes | PantryPal</title>
+
+    <link rel="stylesheet" href="../../index.css" />
+    <link rel="stylesheet" href="../css/recipes.css" />
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../../index.js" defer></script>
+    <script src="../js/recipes.js" defer></script>
+  </head>
+
+  <body data-root="../../" data-page="recipes">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>What are we cooking today?</h1>
+        <p class="lead">
+          Search by name or ingredient, filter by meal and cooking time, and
+          sort the list. Save the recipes you like to build a shortlist.
+        </p>
+      </section>
+
+      <div class="library-layout">
+        <!-- Left column: the controls that filter the recipes -->
+        <aside class="panel filters">
+          <div class="filter-heading">
+            <h2>Filters</h2>
+            <button
+              type="button"
+              id="clear-filters"
+              class="btn btn-soft btn-small"
+            >
+              Clear all
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="search">Search</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Rice, tomato, eggs..."
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- One button per category. recipes.js reads data-category. -->
+          <div class="field">
+            <label id="category-label">Meal</label>
+            <div
+              id="category-controls"
+              class="category-controls"
+              role="group"
+              aria-labelledby="category-label"
+            >
+              <button type="button" class="chip active" data-category="all">
+                All meals
+              </button>
+              <button type="button" class="chip" data-category="breakfast">
+                Breakfast
+              </button>
+              <button type="button" class="chip" data-category="lunch">
+                Lunch
+              </button>
+              <button type="button" class="chip" data-category="dinner">
+                Dinner
+              </button>
+              <button type="button" class="chip" data-category="dessert">
+                Dessert
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="time-filter">Maximum cooking time</label>
+            <select id="time-filter">
+              <option value="all">Any time</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="40">40 minutes</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Right column: sort menu, recipe cards and the saved summary -->
+        <section class="library-results">
+          <div class="results-toolbar">
+            <div>
+              <h2 id="result-heading">All recipes</h2>
+              <p id="result-count" class="muted" aria-live="polite"></p>
+            </div>
+
+            <div class="field sort-field">
+              <label for="sort-by">Sort by</label>
+              <select id="sort-by">
+                <option value="name-asc">Name A to Z</option>
+                <option value="name-desc">Name Z to A</option>
+                <option value="time-asc">Fastest first</option>
+                <option value="time-desc">Longest first</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- recipes.js fills this grid with cards -->
+          <div id="recipe-grid" class="recipe-grid" aria-live="polite"></div>
+
+          <!-- Saved recipes: the three numbers are calculated with reduce() -->
+          <div class="panel shortlist-panel">
+            <h3>Saved recipes</h3>
+            <p class="muted">
+              Press the heart on a card to add or remove a recipe.
+            </p>
+
+            <div class="kpi-row">
+              <div class="kpi">
+                <strong id="saved-count">0</strong>
+                <span>Saved recipes</span>
+              </div>
+              <div class="kpi">
+                <strong id="saved-minutes">0</strong>
+                <span>Total minutes</span>
+              </div>
+              <div class="kpi">
+                <strong id="saved-average">0</strong>
+                <span>Average minutes</span>
+              </div>
+            </div>
+
+            <p
+              id="saved-names"
+              class="shortlist-names muted"
+              aria-live="polite"
+            >
+              Nothing saved yet.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal request | PantryPal</title>
+
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="026_Muhammad_Anas.css" />
+
+    <script src="../index.js" defer></script>
+    <script src="026_Muhammad_Anas.js" defer></script>
+  </head>
+
+  <body data-root="../" data-page="forms">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Meal request</h1>
+        <p class="lead">
+          Tell us what you would like to cook. Fill in the details below and the
+          form will check that everything is in order.
+        </p>
+      </section>
+
+      <div class="individual-layout">
+        <!-- novalidate turns off the browser's own checks so that our
+             JavaScript checks are the ones that run -->
+        <form id="anas-form" class="panel" novalidate>
+          <h2>Your details</h2>
+          <p class="muted">
+            Everything is checked in your browser. Nothing is sent or stored
+            online.
+          </p>
+
+          <!-- Summary of errors, filled in by 026_Muhammad_Anas.js -->
+          <div id="form-summary" role="alert" aria-live="assertive"></div>
+
+          <!-- Text input -->
+          <div class="field">
+            <label for="full-name">Full name *</label>
+            <input
+              id="full-name"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Muhammad Anas"
+              aria-describedby="name-error"
+            />
+            <small id="name-error" class="error-text"></small>
+          </div>
+
+          <!-- Email input and phone (tel) input -->
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+                aria-describedby="email-error"
+              />
+              <small id="email-error" class="error-text"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number *</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="03001234567"
+                aria-describedby="phone-error"
+              />
+              <small id="phone-error" class="error-text"></small>
+            </div>
+          </div>
+
+          <!-- Number input and select (dropdown) -->
+          <div class="field-row">
+            <div class="field">
+              <label for="servings">Servings (1 to 12) *</label>
+              <input
+                id="servings"
+                name="servings"
+                type="number"
+                min="1"
+                max="12"
+                placeholder="2"
+                aria-describedby="servings-error"
+              />
+              <small id="servings-error" class="error-text"></small>
+            </div>
+            <div class="field">
+              <label for="meal-type">Meal *</label>
+              <select
+                id="meal-type"
+                name="mealType"
+                aria-describedby="meal-error"
+              >
+                <option value="">Choose a meal</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Dessert">Dessert</option>
+              </select>
+              <small id="meal-error" class="error-text"></small>
+            </div>
+          </div>
+
+          <!-- Radio buttons: only one can be chosen -->
+          <fieldset class="choice-group" id="time-group">
+            <legend>When do you want to cook? *</legend>
+            <div class="check-row">
+              <input
+                type="radio"
+                id="cook-today"
+                name="cookTime"
+                value="Today"
+              />
+              <label for="cook-today">Today</label>
+            </div>
+            <div class="check-row">
+              <input
+                type="radio"
+                id="cook-week"
+                name="cookTime"
+                value="This week"
+              />
+              <label for="cook-week">This week</label>
+            </div>
+            <small id="time-error" class="error-text"></small>
+          </fieldset>
+
+          <!-- Checkbox -->
+          <div class="check-row terms-row">
+            <input type="checkbox" id="terms" name="terms" />
+            <label for="terms"
+              >I confirm the details above are correct. *</label
+            >
+          </div>
+          <small id="terms-error" class="error-text"></small>
+
+          <div class="action-row form-actions">
+            <button class="btn" type="submit">Check request</button>
+            <button class="btn btn-soft" type="reset">Clear form</button>
+          </div>
+
+          <!-- The success message is added here -->
+          <div id="success" aria-live="polite"></div>
+        </form>
+
+        <aside class="form-side">
+          <h2>Before you send</h2>
+          <p>
+            Check your contact details and choose a meal and a time to cook.
+          </p>
+          <div class="panel">
+            <h3>What is checked</h3>
+            <p><strong>Email:</strong> it needs a valid address.</p>
+            <p><strong>Mobile:</strong> 11 digits, starting with 03.</p>
+            <p class="muted">No email is sent and no account is created.</p>
+          </div>
+          <a class="muted-link" href="015_Muhammad_Hussnain.html"
+            >Open the recipe club form</a
+          >
+        </aside>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

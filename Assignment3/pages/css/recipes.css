@@ -1,0 +1,100 @@
+/* recipes.css - styles only used by the recipes page */
+
+/* Filters on the left, results on the right */
+.library-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 16px 0 40px;
+}
+
+/* The filter panel stays visible while scrolling on wide screens */
+.filters {
+  position: sticky;
+  top: 92px;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-heading h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.category-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-controls .chip {
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+/* Result title on the left, sort menu on the right */
+.results-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.results-toolbar h2 {
+  margin-bottom: 0.2em;
+}
+
+.results-toolbar p {
+  margin: 0;
+}
+
+.results-toolbar .field {
+  min-width: 190px;
+  margin: 0;
+}
+
+/* Two cards per row because the filter panel takes some space */
+.library-results .recipe-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shortlist-panel {
+  margin-top: 28px;
+}
+
+.shortlist-names {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 850px) {
+  .library-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    position: static;
+  }
+}
+
+@media (max-width: 540px) {
+  .library-results .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-toolbar {
+    display: block;
+  }
+
+  .results-toolbar .field {
+    margin-top: 14px;
+  }
+}

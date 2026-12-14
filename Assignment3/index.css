@@ -1,0 +1,923 @@
+/*
+  PantryPal - shared stylesheet (loaded by every page)
+
+  Sections in this file:
+    1. Colours and basic settings (CSS variables)
+    2. Base elements (body, headings, links, images)
+    3. Layout helpers (container, sections, grids)
+    4. Buttons, chips and small labels
+    5. Header and navigation (including the mobile menu)
+    6. Home page hero
+    7. Recipe cards
+    8. Panels, forms and form errors
+    9. Small components (summary boxes, empty state, callout)
+   10. Footer
+   11. Responsive rules
+*/
+
+/* ---------- 1. Colours and basic settings ---------- */
+
+/* Light theme. Every colour on the site comes from these variables,
+   so changing a value here changes it everywhere. */
+:root {
+  --page: #f5f2ec; /* page background */
+  --surface: #fbfaf7; /* cards and panels */
+  --surface-alt: #ebe7de; /* soft background for tags and boxes */
+  --ink: #2f3a35; /* main text */
+  --muted: #68716b; /* secondary text */
+  --accent: #5d7766; /* buttons and links (sage green) */
+  --accent-dark: #4a6253; /* button hover */
+  --clay: #a9836a; /* small warm detail */
+  --line: #dad5c9; /* borders */
+  --error: #a6483c;
+  --error-bg: #f6e9e5;
+  --ok: #46684f;
+  --ok-bg: #e6eee4;
+  --radius: 8px;
+  color-scheme: light;
+}
+
+/* Dark theme. index.js sets data-theme="dark" on <html> when the
+   visitor presses the theme button, and saves the choice in localStorage. */
+:root[data-theme="dark"] {
+  --page: #1e2522;
+  --surface: #252d29;
+  --surface-alt: #2f3934;
+  --ink: #e7e5de;
+  --muted: #a3aca5;
+  --accent: #8fae98;
+  --accent-dark: #a6c2ae;
+  --clay: #c3a187;
+  --line: #3a453f;
+  --error: #e0968a;
+  --error-bg: #3a2825;
+  --ok: #a5c8ac;
+  --ok-bg: #26362b;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base elements ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Form controls do not inherit the font by default, so we ask them to. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* A visible outline for keyboard users. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.6em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.lead {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Text that only screen readers need (labels for icon-only controls). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Layout helpers ---------- */
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+/* Heading on the left, optional link or note on the right. */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.section-head h2 {
+  margin-bottom: 0.3em;
+}
+
+.section-head p {
+  margin-bottom: 0;
+}
+
+.page-hero {
+  padding: 56px 0 24px;
+}
+
+.page-hero h1 {
+  max-width: 820px;
+  margin-bottom: 0.4em;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.divider {
+  height: 1px;
+  margin: 22px 0;
+  background: var(--line);
+}
+
+/* ---------- 4. Buttons, chips and small labels ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+/* Quieter button for secondary actions. */
+.btn-soft {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-soft:hover {
+  background: var(--surface-alt);
+  border-color: var(--line);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 5px 13px;
+  font-size: 0.88rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Small rounded label, used for recipe tags. */
+.pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Filter buttons and quick links. */
+.chip {
+  display: inline-flex;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.chip:hover {
+  background: var(--surface-alt);
+}
+
+/* The chip that is currently selected. */
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.muted-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 5. Header and navigation ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand,
+.footer-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  color: var(--ink);
+}
+
+/* Link for the page the visitor is on right now. */
+.main-nav a.active {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--surface-alt);
+}
+
+/* The theme button shows a word, so it needs more room than the hamburger */
+.theme-button {
+  width: auto;
+  padding: 0 14px;
+  font-size: 0.9rem;
+}
+
+/* The hamburger only appears on small screens (see section 11). */
+.hamburger {
+  display: none;
+}
+
+/* ---------- 6. Home page hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 64px 0 40px;
+}
+
+.hero h1 {
+  margin-bottom: 18px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 738 / 540;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  max-width: 500px;
+  margin-top: 26px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar .btn {
+  white-space: nowrap;
+}
+
+.home-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 7. Recipe cards ---------- */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.recipe-card {
+  min-width: 0;
+  transition: border-color 0.15s;
+}
+
+.recipe-card:hover {
+  border-color: var(--accent);
+}
+
+.recipe-image {
+  height: 210px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recipe-content {
+  padding: 18px 20px 20px;
+}
+
+.recipe-card h3 {
+  margin: 8px 0 6px;
+}
+
+.recipe-card h3 a {
+  text-decoration: none;
+}
+
+.recipe-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.recipe-desc {
+  min-height: 48px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Heart button that saves a recipe to the shortlist. */
+.favorite-btn {
+  min-width: 40px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.favorite-btn:hover {
+  background: var(--surface-alt);
+}
+
+.favorite-btn.is-saved {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+/* Grey placeholder shown until a lazy image has loaded. */
+.lazy-image {
+  background: var(--surface-alt);
+  color: transparent;
+}
+
+/* ---------- 8. Panels, forms and form errors ---------- */
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Radio button or checkbox next to its label. */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.check-row input {
+  width: auto;
+  min-height: auto;
+}
+
+.check-row label {
+  margin: 0;
+}
+
+.choice-group {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.choice-group legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.choice-group .check-row {
+  margin: 6px 0;
+}
+
+/* Validation states (the form scripts add and remove these classes). */
+.error-text {
+  display: block;
+  min-height: 18px;
+  color: var(--error);
+  font-size: 0.82rem;
+}
+
+.is-invalid {
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+}
+
+.choice-group.is-invalid {
+  background: transparent !important;
+}
+
+.form-errors,
+#form-summary:not(:empty) {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.success-message {
+  padding: 12px 14px;
+  border: 1px solid var(--ok);
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.status {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.form-help {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- 9. Small components ---------- */
+
+/* Row of three number boxes (saved recipes, totals and so on). */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.kpi {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+}
+
+.kpi strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.kpi span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Short hint with a coloured edge. */
+.note {
+  padding: 12px 16px;
+  border-left: 3px solid var(--clay);
+  background: var(--surface-alt);
+}
+
+.note p {
+  margin: 4px 0 0;
+}
+
+/* Shown when a search or filter finds nothing. */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 48px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+}
+
+.breadcrumb {
+  padding-top: 26px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+}
+
+/* Soft banner that points to another page. */
+.callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.callout h2 {
+  margin-bottom: 0.3em;
+}
+
+.callout p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- 10. Footer ---------- */
+
+.site-footer {
+  margin-top: 64px;
+  padding: 48px 0 24px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-alt);
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.site-footer h3 {
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.site-footer p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.site-footer nav a,
+.site-footer div > a {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- 11. Responsive rules ---------- */
+
+/* Tablets */
+@media (max-width: 970px) {
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phones and small tablets: the nav links collapse into the hamburger menu */
+@media (max-width: 780px) {
+  .site-header-inner {
+    min-height: 64px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* The menu is hidden until index.js adds the nav-open class. */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 10px 20px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--page);
+  }
+
+  .main-nav.nav-open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .main-nav a {
+    padding: 11px 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .page-hero {
+    padding: 40px 0 16px;
+  }
+
+  .callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small phones */
+@media (max-width: 540px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .footer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .kpi-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .callout {
+    padding: 24px;
+  }
+}
+
+/* Respect visitors who turn animations off in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

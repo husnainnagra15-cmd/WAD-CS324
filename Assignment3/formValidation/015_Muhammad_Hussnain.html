@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe club | PantryPal</title>
+
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="stylesheet" href="015_Muhammad_Hussnain.css" />
+
+    <script src="../index.js" defer></script>
+    <script src="015_Muhammad_Hussnain.js" defer></script>
+  </head>
+
+  <body data-root="../" data-page="forms">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Join the recipe club</h1>
+        <p class="lead">
+          Tell us a little about your cooking and the kinds of meals you enjoy.
+        </p>
+      </section>
+
+      <div class="individual-layout">
+        <!-- novalidate turns off the browser's own checks so that our
+             JavaScript checks are the ones that run -->
+        <form id="hussnain-form" class="panel" novalidate>
+          <h2>Membership details</h2>
+          <p class="muted">
+            Everything is checked in your browser. Nothing is sent anywhere.
+          </p>
+
+          <!-- Summary of errors, filled in by 015_Muhammad_Hussnain.js -->
+          <div id="form-summary" role="alert" aria-live="assertive"></div>
+
+          <!-- Text input -->
+          <div class="field">
+            <label for="member-name">Full name *</label>
+            <input
+              id="member-name"
+              name="memberName"
+              type="text"
+              placeholder="Muhammad Hussnain"
+              aria-describedby="name-error"
+            />
+            <small id="name-error" class="error-text"></small>
+          </div>
+
+          <!-- Email input and a text input with a fixed format -->
+          <div class="field-row">
+            <div class="field">
+              <label for="member-email">Email *</label>
+              <input
+                id="member-email"
+                name="email"
+                type="email"
+                placeholder="name@example.com"
+                aria-describedby="email-error"
+              />
+              <small id="email-error" class="error-text"></small>
+            </div>
+            <div class="field">
+              <label for="reference">Recipe reference *</label>
+              <input
+                id="reference"
+                name="reference"
+                type="text"
+                placeholder="PP-1234"
+                aria-describedby="ref-error"
+              />
+              <small id="ref-error" class="error-text"></small>
+            </div>
+          </div>
+
+          <!-- Number input and select (dropdown) -->
+          <div class="field-row">
+            <div class="field">
+              <label for="years">Years of cooking (0 to 50) *</label>
+              <input
+                id="years"
+                name="years"
+                type="number"
+                min="0"
+                max="50"
+                placeholder="2"
+                aria-describedby="years-error"
+              />
+              <small id="years-error" class="error-text"></small>
+            </div>
+            <div class="field">
+              <label for="favorite-meal">Favourite meal *</label>
+              <select
+                id="favorite-meal"
+                name="favoriteMeal"
+                aria-describedby="meal-error"
+              >
+                <option value="">Choose a meal</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="dessert">Dessert</option>
+              </select>
+              <small id="meal-error" class="error-text"></small>
+            </div>
+          </div>
+
+          <!-- Radio buttons: only one can be chosen -->
+          <fieldset class="choice-group" id="level-group">
+            <legend>Cooking level *</legend>
+            <div class="check-row">
+              <input id="beginner" type="radio" name="level" value="Beginner" />
+              <label for="beginner">Beginner</label>
+            </div>
+            <div class="check-row">
+              <input
+                id="confident"
+                type="radio"
+                name="level"
+                value="Confident cook"
+              />
+              <label for="confident">Confident cook</label>
+            </div>
+            <small id="level-error" class="error-text"></small>
+          </fieldset>
+
+          <!-- Checkbox -->
+          <div class="check-row terms-row">
+            <input type="checkbox" id="club-agreement" />
+            <label for="club-agreement"
+              >I confirm the details above are correct. *</label
+            >
+          </div>
+          <small id="agree-error" class="error-text"></small>
+
+          <div class="action-row form-actions">
+            <button class="btn" type="submit">Check membership</button>
+            <button type="reset" class="btn btn-soft">Clear form</button>
+          </div>
+
+          <!-- The success message is added here -->
+          <div id="success" aria-live="polite"></div>
+        </form>
+
+        <aside class="form-side">
+          <h2>Before you join</h2>
+          <p>
+            Add your contact details and recipe reference, then choose your
+            cooking level.
+          </p>
+          <div class="panel">
+            <h3>What is checked</h3>
+            <p><strong>Email:</strong> it needs a valid address.</p>
+            <p><strong>Reference:</strong> use the format PP-1234.</p>
+            <p class="muted">No email is sent and no account is created.</p>
+          </div>
+          <a class="muted-link" href="026_Muhammad_Anas.html"
+            >Open the meal request form</a
+          >
+        </aside>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

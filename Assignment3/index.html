@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PantryPal helps you find simple recipes from the ingredients already in your kitchen."
+    />
+    <title>PantryPal | Cook more, waste less</title>
+
+    <link rel="stylesheet" href="index.css" />
+
+    <!-- Scripts load in this order: data first, then helpers, then the page code. -->
+    <script src="pages/js/data.js" defer></script>
+    <script src="pages/js/ui.js" defer></script>
+    <script src="index.js" defer></script>
+    <script src="pages/js/home.js" defer></script>
+  </head>
+
+  <body data-root="./" data-page="home">
+    <!-- index.js builds the navigation bar inside this element -->
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+      <!-- Hero: short introduction and a search box -->
+      <section class="hero container">
+        <div class="hero-copy">
+          <h1>Good food starts with <em>what you have.</em></h1>
+          <p class="lead">
+            Find quick, affordable recipes that use everyday ingredients. No
+            long shopping list needed.
+          </p>
+
+          <!-- Submitting sends the search word to the recipes page as ?q=... -->
+          <form
+            id="home-search-form"
+            class="search-bar"
+            action="pages/html/recipes.html"
+            method="get"
+          >
+            <label for="home-search" class="visually-hidden"
+              >Search recipes</label
+            >
+            <input
+              id="home-search"
+              name="q"
+              type="search"
+              placeholder="Search rice, pasta, breakfast..."
+              autocomplete="off"
+            />
+            <button class="btn" type="submit">Find recipes</button>
+          </form>
+        </div>
+
+        <div class="hero-image">
+          <!-- data-src (not src) so that the lazy loader decides when to load it -->
+          <img
+            class="lazy-image"
+            data-src="assets/images/hero.jpg"
+            alt="Rice, noodles, dumplings and vegetables arranged on a table"
+            width="738"
+            height="387"
+          />
+        </div>
+      </section>
+
+      <!-- Quick links into the recipes page with a filter already applied -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <h2>Start with a craving</h2>
+            <p class="muted">Pick a meal and we will show matching recipes.</p>
+          </div>
+          <a class="muted-link" href="pages/html/recipes.html"
+            >See all recipes</a
+          >
+        </div>
+        <div class="home-categories">
+          <a class="chip" href="pages/html/recipes.html?category=breakfast"
+            >Breakfast</a
+          >
+          <a class="chip" href="pages/html/recipes.html?category=lunch"
+            >Lunch</a
+          >
+          <a class="chip" href="pages/html/recipes.html?category=dinner"
+            >Dinner</a
+          >
+          <a class="chip" href="pages/html/recipes.html?category=dessert"
+            >Dessert</a
+          >
+          <a class="chip" href="pages/html/recipes.html?time=15"
+            >15 minutes or less</a
+          >
+        </div>
+      </section>
+
+      <!-- home.js fills this grid with recipe cards from the RECIPES array -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <h2>Quick recipes</h2>
+            <p class="muted">Three dishes that take 20 minutes or less.</p>
+          </div>
+        </div>
+        <div id="featured-grid" class="recipe-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="container">
+        <div class="callout">
+          <div>
+            <h2>What is in your cupboard?</h2>
+            <p>
+              Tell us the ingredients you have and we will show what you can
+              cook with them.
+            </p>
+          </div>
+          <a class="btn" href="pages/html/ai-kitchen.html">Open Pantry Match</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- index.js builds the footer inside this element -->
+    <footer id="site-footer" class="site-footer"></footer>
+  </body>
+</html>

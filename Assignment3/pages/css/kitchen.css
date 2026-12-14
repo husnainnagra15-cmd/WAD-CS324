@@ -1,0 +1,150 @@
+/* kitchen.css - styles only used by the Pantry Match page */
+
+/* Ingredient panel on the left, results on the right */
+.kitchen-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 24px;
+  align-items: start;
+  padding: 16px 0 40px;
+}
+
+.kitchen-layout .panel h2 {
+  font-size: 1.6rem;
+}
+
+.small-heading {
+  margin: 24px 0 10px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Text box and Add button on one line */
+.input-action {
+  display: flex;
+  gap: 8px;
+}
+
+.input-action input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.quick-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* One chosen ingredient with its remove (x) button */
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+}
+
+.selected-chip button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.match-head {
+  margin-bottom: 16px;
+}
+
+.match-head h2 {
+  margin-bottom: 0.2em;
+}
+
+.match-head p {
+  margin: 0;
+}
+
+.match-metrics {
+  margin-bottom: 18px;
+}
+
+.match-results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* One result: small photo on the left, text on the right */
+.match-result {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 10px;
+}
+
+.match-thumb {
+  height: 150px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.match-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.match-result h3 {
+  margin: 8px 0 4px;
+}
+
+.match-result p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.matched-items {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .kitchen-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .match-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .match-result {
+    grid-template-columns: 1fr;
+  }
+
+  .match-thumb {
+    height: 160px;
+  }
+}
+
+@media (max-width: 570px) {
+  .match-results {
+    grid-template-columns: 1fr;
+  }
+
+  .match-result {
+    grid-template-columns: 115px 1fr;
+  }
+
+  .input-action {
+    flex-direction: column;
+  }
+}
