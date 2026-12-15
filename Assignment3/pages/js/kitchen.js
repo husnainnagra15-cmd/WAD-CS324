@@ -196,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .querySelector("#clear-ingredients")
     .addEventListener("click", function () {
       picked.splice(0, picked.length); // empties the array
+      errorText.textContent = "";
       showPicked();
       showMatches();
     });

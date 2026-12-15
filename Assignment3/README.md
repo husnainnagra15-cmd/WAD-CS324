@@ -64,12 +64,14 @@ Assignment3/
 
 # Demo URLs
 
-| Roll No. | Name | Role (Leader / Member) | Vercel URL | GitHub URL |
+| Roll No. | Name | Role | Vercel URL | GitHub URL |
 | --- | --- | --- | --- | --- |
-| 04072413026 | Muhammad Anas | Leader | Not deployed yet | Existing course WAD repository: URL to be verified after member push |
-| 04072413015 | Muhammad Hussnain | Member | Not deployed yet | Existing course WAD repository: URL to be verified after member push |
+| 04072413026 | Muhammad Anas | Leader | [Live Website](https://wad-cs324-851.vercel.app/) | [GitHub](https://github.com/Anas0851/wad-cs324-851) |
+| 04072413015 | Muhammad Hussnain | Member | [Live Website](https://pantrypal-hussnain.vercel.app/) | [GitHub](https://github.com/husnainnagra15-cmd/WAD-CS324) |
 
-**Deployment status:** The source project is prepared locally. No GitHub pushes, Vercel deployments, repository ownership, or PR URLs are claimed as complete. Each member must publish to **their own existing WAD course repository** and verify their own Vercel deployment. Replace the status cells above with tested URLs **before submission**.
+**Deployment status:** Both members have uploaded Assignment3 to their respective GitHub repositories and deployed PantryPal on Vercel.
+
+
 
 # Contributions
 
@@ -113,8 +115,23 @@ All members must understand the entire codebase for the mandatory viva. The tabl
 
 ## Bonus 1: GitHub Open-Source Collaboration
 
-* **Group Leader:** Muhammad Anas (04072413026). Leader's **existing WAD course repository** will be the upstream repository after its URL is provided and verified.
-* **Contributors & PR Summary:** Muhammad Hussnain (04072413015) is the planned contributor through fork, branch, descriptive commits and a pull request. **No PR exists yet in this local deliverable; no PR/commit links are fabricated.** Follow the TA's open-source workflow guide: https://github.com/saqibbedar/WAD-324-TA/blob/main/cmds/3-opensrc-cmds.md. Add the actual PR URL, merged commit URL, and a short description of Hussnain's genuine contribution here after the PR is merged.
+**Status:** Completed
+
+- **Group Leader:** Muhammad Anas (04072413026)
+- **Contributor:** Muhammad Hussnain (04072413015)
+- **Upstream Repository:** https://github.com/Anas0851/wad-cs324-851
+- **Fork:** https://github.com/husnainnagra15-cmd/wad-cs324-851
+- **Feature Branch:** feature/hussnain-pantry-validation
+- **Pull Request:** https://github.com/Anas0851/wad-cs324-851/pull/1
+- **Contribution Commit:** https://github.com/Anas0851/wad-cs324-851/commit/769f947
+- **Merged Commit:** https://github.com/Anas0851/wad-cs324-851/commit/bec1b4e
+
+### Contribution Summary
+
+Muhammad Hussnain fixed the stale validation message in Pantry Match by updating kitchen.js. The Clear button now removes the previous ingredient validation error along with the selected ingredients.
+
+The contribution was submitted through a feature branch and Pull Request #1, which was successfully merged by the group leader into the main branch.
+
 
 ## Bonus 2: Persistent Navbar
 
